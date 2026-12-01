@@ -21,7 +21,7 @@ export interface UserSettings {
 	phone: string;
 	matrix_id: string;
 	display_name: string;
-	theme: 'light' | 'dark' | 'auto';
+	theme: 'light' | 'dark' | 'auto' | 'contrast';
 }
 
 export interface UserSettingsResponse extends Partial<Nullable<UserSettings>> {

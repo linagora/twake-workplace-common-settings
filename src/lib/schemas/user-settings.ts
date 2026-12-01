@@ -17,7 +17,7 @@ export const userSettingsPayloadSchema = z.object({
 	phone: z.string().refine(isPhoneValid).optional(),
 	matrix_id: z.string().optional().nullable(),
 	display_name: z.string(),
-	theme: z.enum(['light', 'dark', 'auto']).optional()
+	theme: z.enum(['light', 'dark', 'auto', 'contrast']).optional()
 });
 
 const hasSetting = (payload: object): boolean => Object.keys(payload).length > 0;

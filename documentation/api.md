@@ -242,4 +242,4 @@ Look up the workplace address of a user by email ( admin API ). The match ignore
 - The `nickname` must pass custom twake validation.
 - `phone` number must be in the `E.164` format
 - `language` must be in the `ISO 639-1` format
-- `theme` is optional and must be `light`, `dark` or `auto`
+- `theme` is optional and must be `light`, `dark`, `auto` or `contrast`
