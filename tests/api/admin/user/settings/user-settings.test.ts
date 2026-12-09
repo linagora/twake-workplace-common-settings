@@ -200,23 +200,26 @@ describe('PUT /api/admin/user/settings/:username', () => {
 		expect(mockUpdateUserSettings).toHaveBeenCalledWith(validUsername, body);
 	});
 
-	it.each(['light', 'dark', 'auto'])('forwards the %s theme to the service', async (theme) => {
-		const body = {
-			source: 'test',
-			nickname: validUsername,
-			request_id: 'req1',
-			timestamp: Date.now(),
-			version: 2,
-			payload: { theme }
-		};
+	it.each(['light', 'dark', 'auto', 'contrast'])(
+		'forwards the %s theme to the service',
+		async (theme) => {
+			const body = {
+				source: 'test',
+				nickname: validUsername,
+				request_id: 'req1',
+				timestamp: Date.now(),
+				version: 2,
+				payload: { theme }
+			};
 
-		const event: any = makeRequestEvent({ user: 'API', usernameParam: validUsername, body });
-		await PUT(event);
+			const event: any = makeRequestEvent({ user: 'API', usernameParam: validUsername, body });
+			await PUT(event);
 
-		expect(mockUpdateUserSettings).toHaveBeenCalledWith(validUsername, body);
-	});
+			expect(mockUpdateUserSettings).toHaveBeenCalledWith(validUsername, body);
+		}
+	);
 
-	it('returns 400 for a theme outside light, dark and auto', async () => {
+	it('returns 400 for a theme outside light, dark, auto and contrast', async () => {
 		const event: any = makeRequestEvent({
 			user: 'API',
 			usernameParam: validUsername,

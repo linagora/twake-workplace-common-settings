@@ -54,18 +54,18 @@ This message is consumed by backend services responsible for updating their cach
 
 ### the payload object:
 
-| Field          | Type   | Description                                       |
-| -------------- | ------ | ------------------------------------------------- |
-| `language`     | string | User's preferred language (e.g., `"en"`, `"fr"`). |
-| `timezone`     | string | IANA timezone string (e.g., `"Europe/Paris"`).    |
-| `avatar`       | string | URL to user's avatar image.                       |
-| `last_name`    | string | User's last name.                                 |
-| `first_name`   | string | User's first name.                                |
-| `email`        | string | User's email address.                             |
-| `phone`        | string | User's phone number in E.164 format.              |
-| `matrix_id`    | string | User's Matrix ID. (can be null)                   |
-| `display_name` | string | Full display name to show in UIs.                 |
-| `theme`        | string | `"light"`, `"dark"` or `"auto"`. Absent if unset. |
+| Field          | Type   | Description                                                     |
+| -------------- | ------ | --------------------------------------------------------------- |
+| `language`     | string | User's preferred language (e.g., `"en"`, `"fr"`).               |
+| `timezone`     | string | IANA timezone string (e.g., `"Europe/Paris"`).                  |
+| `avatar`       | string | URL to user's avatar image.                                     |
+| `last_name`    | string | User's last name.                                               |
+| `first_name`   | string | User's first name.                                              |
+| `email`        | string | User's email address.                                           |
+| `phone`        | string | User's phone number in E.164 format.                            |
+| `matrix_id`    | string | User's Matrix ID. (can be null)                                 |
+| `display_name` | string | Full display name to show in UIs.                               |
+| `theme`        | string | `"light"`, `"dark"`, `"auto"` or `"contrast"`. Absent if unset. |
 
 ## Expected Consumer Behavior
 
