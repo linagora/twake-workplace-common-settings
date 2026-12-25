@@ -236,6 +236,26 @@ describe('PUT /api/admin/user/settings/:username', () => {
 		await expect(PUT(event)).rejects.toThrow(expect.toSatisfy((err) => err.status === 400));
 	});
 
+	it.each([true, {}, { until: 'tonight' }, { until: '2026-12-24T18:00:00Z', message: 'busy' }])(
+		'returns 400 for do not disturb set to %j',
+		async (do_not_disturb) => {
+			const event: any = makeRequestEvent({
+				user: 'API',
+				usernameParam: validUsername,
+				body: {
+					source: 'test',
+					nickname: validUsername,
+					request_id: 'req1',
+					timestamp: Date.now(),
+					version: 2,
+					payload: { do_not_disturb }
+				}
+			});
+
+			await expect(PUT(event)).rejects.toThrow(expect.toSatisfy((err) => err.status === 400));
+		}
+	);
+
 	it('should call updateUserSettings and sendSettingsUpdateNotification on success', async () => {
 		mockUpdateUserSettings.mockResolvedValue(undefined);
 		mockSendSettingsUpdateNotification.mockResolvedValue(undefined);

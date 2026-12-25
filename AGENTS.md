@@ -175,6 +175,7 @@ interface UserSettings {
 	matrix_id: string;
 	display_name: string;
 	theme: 'light' | 'dark' | 'auto' | 'contrast';
+	do_not_disturb: { until: string | null };
 }
 ```
 
@@ -190,6 +191,7 @@ Zod schemas in `src/lib/schemas/user-settings.ts` validate all incoming data:
 - Nickname must pass custom Twake validation (`validateNickName`)
 - Language defaults to 'en' if not provided
 - Theme is optional and must be `light`, `dark`, `auto` or `contrast`
+- Do not disturb is optional: `null` when off, else an object whose `until` is a UTC date, or `null` for no end
 
 ### Settings Synchronization
 

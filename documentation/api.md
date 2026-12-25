@@ -243,3 +243,4 @@ Look up the workplace address of a user by email ( admin API ). The match ignore
 - `phone` number must be in the `E.164` format
 - `language` must be in the `ISO 639-1` format
 - `theme` is optional and must be `light`, `dark`, `auto` or `contrast`
+- `do_not_disturb` is optional: `null` when off, else `{ "until": "2026-12-24T18:00:00Z" }`, a UTC date, or `{ "until": null }` when it has no end
