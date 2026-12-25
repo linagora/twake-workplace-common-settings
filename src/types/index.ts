@@ -22,6 +22,7 @@ export interface UserSettings {
 	matrix_id: string;
 	display_name: string;
 	theme: 'light' | 'dark' | 'auto' | 'contrast';
+	do_not_disturb: { until: string | null };
 }
 
 export interface UserSettingsResponse extends Partial<Nullable<UserSettings>> {

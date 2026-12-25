@@ -182,6 +182,33 @@ describe('Settings service', () => {
 			const { params } = compileMerge(lastUpdateSet().settings);
 			expect(params).toEqual(['{"theme":"dark"}']);
 		});
+
+		it.each([{ until: '2026-12-24T18:00:00Z' }, { until: null }, null])(
+			'should store do not disturb as %j',
+			async (do_not_disturb) => {
+				await settingsService.init();
+				const handle = mockSubscribe.mock.calls.at(-1)?.[3] as (m: unknown) => Promise<void>;
+
+				mockFindFirst.mockResolvedValue({ nickname: 'testuser', version: 1, settings: {} });
+				mockUpdateSet.mockReturnValue({
+					where: vi
+						.fn()
+						.mockReturnValue({ returning: vi.fn().mockResolvedValue([{ nickname: 'testuser' }]) })
+				});
+
+				await handle({
+					source: 'test',
+					nickname: 'testuser',
+					request_id: 'XXXX',
+					timestamp: Date.now(),
+					version: 2,
+					payload: { do_not_disturb }
+				});
+
+				const { params } = compileMerge(lastUpdateSet().settings);
+				expect(params).toEqual([JSON.stringify({ do_not_disturb })]);
+			}
+		);
 	});
 
 	describe('the getUserSettings method', () => {
